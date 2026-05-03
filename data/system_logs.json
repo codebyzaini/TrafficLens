@@ -1,0 +1,242 @@
+[
+    {
+        "timestamp": "2026-05-01 09:46:39",
+        "event": "Monitoring started by user."
+    },
+    {
+        "timestamp": "2026-05-01 09:47:06",
+        "event": "Applied filter - Protocol: TCP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-01 09:47:31",
+        "event": "Monitoring started by user."
+    },
+    {
+        "timestamp": "2026-05-01 09:47:51",
+        "event": "Applied filter - Protocol: ICMP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-01 10:06:36",
+        "event": "Monitoring started by user."
+    },
+    {
+        "timestamp": "2026-05-01 10:07:26",
+        "event": "Saved 100 packets to CSV."
+    },
+    {
+        "timestamp": "2026-05-01 10:07:54",
+        "event": "Applied filter - Protocol: TCP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-01 10:08:03",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 10:13:58",
+        "event": "Monitoring started by user."
+    },
+    {
+        "timestamp": "2026-05-01 10:14:17",
+        "event": "Applied filter - Protocol: UDP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-01 10:15:03",
+        "event": "Monitoring started by user."
+    },
+    {
+        "timestamp": "2026-05-01 10:15:20",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 10:21:36",
+        "event": "Monitoring started by user."
+    },
+    {
+        "timestamp": "2026-05-01 10:22:21",
+        "event": "Loaded previously saved packets from CSV."
+    },
+    {
+        "timestamp": "2026-05-01 10:22:32",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 10:27:59",
+        "event": "Monitoring started by user."
+    },
+    {
+        "timestamp": "2026-05-01 10:28:22",
+        "event": "Loaded previously saved packets from CSV."
+    },
+    {
+        "timestamp": "2026-05-01 10:28:53",
+        "event": "Applied filter - Protocol: UDP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-01 10:29:12",
+        "event": "Saved 495 packets to CSV."
+    },
+    {
+        "timestamp": "2026-05-01 10:29:16",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 10:43:00",
+        "event": "Monitoring started by user."
+    },
+    {
+        "timestamp": "2026-05-01 10:43:41",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 10:57:21",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-01 10:58:37",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 12:01:52",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-01 12:03:02",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 12:06:06",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-01 12:06:28",
+        "event": "Applied filter - Protocol: ICMP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-01 12:07:46",
+        "event": "Applied filter - Protocol: UDP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-01 12:08:04",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 12:08:07",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-01 12:08:08",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 12:12:59",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-01 12:13:33",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 12:14:58",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-01 12:15:01",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 12:15:05",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-01 12:15:06",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 13:25:13",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-01 13:25:28",
+        "event": "Applied filter - Protocol: TCP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-01 13:25:47",
+        "event": "Saved 488 packets to CSV."
+    },
+    {
+        "timestamp": "2026-05-01 13:25:49",
+        "event": "Loaded previously saved packets from CSV."
+    },
+    {
+        "timestamp": "2026-05-01 13:25:50",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-01 13:26:08",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-01 13:26:20",
+        "event": "Saved 227 packets to CSV."
+    },
+    {
+        "timestamp": "2026-05-02 13:51:22",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-02 13:52:07",
+        "event": "Applied filter - Protocol: ICMP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-02 13:52:31",
+        "event": "Applied filter - Protocol: ICMP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-02 13:52:40",
+        "event": "Applied filter - Protocol: UDP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-02 13:53:02",
+        "event": "Applied filter - Protocol: TCP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-02 13:53:29",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-02 14:08:47",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-02 14:09:06",
+        "event": "Applied filter - Protocol: TCP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-02 14:09:15",
+        "event": "Applied filter - Protocol: ICMP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-02 14:09:21",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-03 19:43:35",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-03 19:44:45",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-03 19:47:41",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-03 19:48:33",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-03 19:55:30",
+        "event": "Loaded 8 packets from CSV."
+    }
+]

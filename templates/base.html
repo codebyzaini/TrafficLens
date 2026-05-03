@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrafficLens | Real-Time Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <!-- Sticky Navbar with TrafficLens Logo -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="TrafficLens Logo" class="nav-logo">
+                <span class="logo-text">TrafficLens</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="{{ 'active' if request.path == '/' else '' }}">Home</a>
+                <a href="/traffic" class="{{ 'active' if request.path == '/traffic' else '' }}">Traffic</a>
+                <a href="/filter" class="{{ 'active' if request.path == '/filter' else '' }}">Filter</a>
+                <a href="/stats" class="{{ 'active' if request.path == '/stats' else '' }}">Statistics</a>
+                <a href="/logs" class="{{ 'active' if request.path == '/logs' else '' }}">Logs</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Top Tagline (only shown on the Home page) -->
+    {% if request.path == '/' %}
+    <div class="top-header">
+        <h1>Real-Time Network Traffic Monitoring & Analysis</h1>
+    </div>
+    {% endif %}
+
+    <!-- Main Container -->
+    <div class="container {% if request.path != '/' %}pt-main{% endif %}">
+        
+        <!-- Status Row -->
+        <div class="status-row">
+            <div class="status-label">
+                <strong>Status:</strong> 
+                {% if is_monitoring %}
+                    <span class="badge badge-running">
+                        <span class="pulse-dot"></span> RUNNING
+                    </span>
+                {% else %}
+                    <span class="badge badge-stopped">STOPPED</span>
+                {% endif %}
+            </div>
+            <div class="status-records">
+                <strong>Captured Records:</strong> 
+                <span class="record-count">{{ total_packets }}</span>
+            </div>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="flash">✓ {{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Content Block -->
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

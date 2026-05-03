@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="main-card">
+    <h2 style="color: var(--navy); margin-top: 0; margin-bottom: 1.5rem;">Traffic Records</h2>
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Source IP</th>
+                    <th>Destination IP</th>
+                    <th>Protocol</th>
+                    <th>Size</th>
+                    <th>Service</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for packet in packets|reverse %}
+                <tr>
+                    <td style="color: var(--text-muted); font-size: 0.9rem;">{{ packet.time }}</td>
+                    <td style="font-family: monospace;">{{ packet.source_ip }}</td>
+                    <td style="font-family: monospace;">{{ packet.destination_ip }}</td>
+                    <td>
+                        <span
+                            style="background: var(--bg-main); border: 1px solid var(--border); padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600; font-size: 0.85rem;">
+                            {{ packet.protocol }}
+                        </span>
+                    </td>
+                    <td>{{ packet.size }} B</td>
+                    <td>{{ packet.service }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem;">No traffic
+                        records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

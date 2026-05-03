@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Action Buttons Layer -->
+<div class="action-bar">
+    <div class="btn-group">
+        {% if is_monitoring %}
+            <a href="/stop" class="btn btn-danger">⏹ Stop</a>
+        {% else %}
+            <a href="/start" class="btn btn-success">▶ Start</a>
+        {% endif %}
+    </div>
+    <div class="btn-group">
+        <a href="/save" class="btn btn-secondary">💾 Save CSV</a>
+        <a href="/load" class="btn btn-secondary">📂 Load CSV</a>
+    </div>
+</div>
+
+<!-- Stats Layer -->
+<div class="stats-grid">
+    <div class="stat-box hover-lift">
+        <h4>TCP Packets</h4>
+        <div class="value">{{ tcp }}</div>
+    </div>
+    <div class="stat-box hover-lift">
+        <h4>UDP Packets</h4>
+        <div class="value">{{ udp }}</div>
+    </div>
+    <div class="stat-box hover-lift">
+        <h4>ICMP Packets</h4>
+        <div class="value">{{ icmp }}</div>
+    </div>
+    <div class="stat-box hover-lift">
+        <h4>Average Size</h4>
+        <div class="value">{{ avg_size }} <span class="unit">B</span></div>
+    </div>
+</div>
+{% endblock %}
