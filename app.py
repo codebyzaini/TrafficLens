@@ -3,7 +3,7 @@ import threading
 import packet_sniffer
 import data_manager
 app = Flask(__name__)
-
+app.secret_key = 'supersecretkey' 
 @app.context_processor
 def inject_globals():
     packets = packet_sniffer.get_captured_packets()
