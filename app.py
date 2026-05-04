@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
 import threading
 import packet_sniffer
 import data_manager
@@ -26,6 +26,19 @@ def _get_packet_metrics(packets):
     return total, tcp_count, udp_count, icmp_count, round(avg_size, 2)
 
 
+def _apply_filters(packets, protocol='ALL', src_ip='', dst_ip=''):
+    filtered_packets = packets
+
+    if protocol and protocol != 'ALL':
+        filtered_packets = [p for p in filtered_packets if p['protocol'] == protocol]
+    if src_ip:
+        filtered_packets = [p for p in filtered_packets if src_ip in p['source_ip']]
+    if dst_ip:
+        filtered_packets = [p for p in filtered_packets if dst_ip in p['destination_ip']]
+
+    return filtered_packets
+
+
 @app.route("/", methods=['GET', 'POST'])
 def home():
     packets = packet_sniffer.get_captured_packets()
@@ -43,12 +56,12 @@ def home():
         filter_state['src_ip'] = request.form.get('src_ip', '').strip()
         filter_state['dst_ip'] = request.form.get('dst_ip', '').strip()
 
-        if filter_state['protocol'] and filter_state['protocol'] != "ALL":
-            filtered_packets = [p for p in filtered_packets if p['protocol'] == filter_state['protocol']]
-        if filter_state['src_ip']:
-            filtered_packets = [p for p in filtered_packets if filter_state['src_ip'] in p['source_ip']]
-        if filter_state['dst_ip']:
-            filtered_packets = [p for p in filtered_packets if filter_state['dst_ip'] in p['destination_ip']]
+        filtered_packets = _apply_filters(
+            packets,
+            protocol=filter_state['protocol'],
+            src_ip=filter_state['src_ip'],
+            dst_ip=filter_state['dst_ip']
+        )
 
         data_manager.log_event(
             f"Applied filter - Protocol: {filter_state['protocol']}, "
@@ -69,6 +82,37 @@ def home():
         logs=logs_data,
         filter_state=filter_state,
     )
+
+
+@app.route("/api/dashboard")
+def dashboard_api():
+    packets = packet_sniffer.get_captured_packets()
+    protocol = request.args.get('protocol', 'ALL')
+    src_ip = request.args.get('src_ip', '').strip()
+    dst_ip = request.args.get('dst_ip', '').strip()
+
+    filtered_packets = _apply_filters(
+        packets,
+        protocol=protocol,
+        src_ip=src_ip,
+        dst_ip=dst_ip
+    )
+
+    total, tcp_count, udp_count, icmp_count, avg_size = _get_packet_metrics(packets)
+
+    return jsonify({
+        'metrics': {
+            'total': total,
+            'tcp': tcp_count,
+            'udp': udp_count,
+            'icmp': icmp_count,
+            'avg_size': avg_size,
+        },
+        'filtered_count': len(filtered_packets),
+        'packets': list(reversed(filtered_packets)),
+        'is_monitoring': packet_sniffer.is_monitoring,
+        'total_packets': len(packets),
+    })
 
 @app.route("/start")
 def start():
@@ -120,7 +164,5 @@ def load():
 @app.route("/logs")
 def logs():
     return redirect(url_for('home', _anchor='logs-section'))
-
-
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

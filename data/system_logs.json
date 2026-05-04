@@ -314,5 +314,13 @@
     {
         "timestamp": "2026-05-04 20:55:11",
         "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-04 21:35:09",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-04 21:35:33",
+        "event": "Monitoring stop requested."
     }
 ]

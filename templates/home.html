@@ -158,14 +158,14 @@
 </section>
 
 <script>
-    const canvas = document.getElementById('protocolChart');
-    const ctx = canvas.getContext('2d');
+    const chartCanvas = document.getElementById('protocolChart');
+    const chartContext = chartCanvas.getContext('2d');
 
-    const tcpCount = parseInt(canvas.dataset.tcp || 0, 10);
-    const udpCount = parseInt(canvas.dataset.udp || 0, 10);
-    const icmpCount = parseInt(canvas.dataset.icmp || 0, 10);
+    const tcpCount = parseInt(chartCanvas.dataset.tcp || 0, 10);
+    const udpCount = parseInt(chartCanvas.dataset.udp || 0, 10);
+    const icmpCount = parseInt(chartCanvas.dataset.icmp || 0, 10);
 
-    new Chart(ctx, {
+    const protocolChart = new Chart(chartContext, {
         type: 'bar',
         data: {
             labels: ['TCP', 'UDP', 'ICMP'],
@@ -190,5 +190,93 @@
             animation: { duration: 650 }
         }
     });
+
+    const metricsMap = {
+        total: document.querySelector('.stats-grid .stat-box:nth-child(1) .value'),
+        tcp: document.querySelector('.stats-grid .stat-box:nth-child(2) .value'),
+        udp: document.querySelector('.stats-grid .stat-box:nth-child(3) .value'),
+        icmp: document.querySelector('.stats-grid .stat-box:nth-child(4) .value'),
+        avg: document.querySelector('.stats-grid .stat-box:nth-child(5) .value')
+    };
+    const trafficBody = document.querySelector('#traffic-section tbody');
+    const trafficHeading = document.querySelector('#traffic-section .section-heading p');
+    const filterForm = document.querySelector('.filter-form');
+
+    function escapeHtml(value) {
+        return String(value)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#39;');
+    }
+
+    function getFilterParams() {
+        const formData = new FormData(filterForm);
+        const protocol = formData.get('protocol') || 'ALL';
+        const src_ip = (formData.get('src_ip') || '').trim();
+        const dst_ip = (formData.get('dst_ip') || '').trim();
+
+        return new URLSearchParams({ protocol, src_ip, dst_ip });
+    }
+
+    function renderTrafficRows(packets, filteredCount) {
+        if (!packets.length) {
+            trafficBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-state">No traffic records found for the selected criteria.</td>
+                </tr>
+            `;
+            trafficHeading.textContent = 'Showing 0 packet records in reverse chronological order.';
+            return;
+        }
+
+        trafficBody.innerHTML = packets.map((packet) => `
+            <tr>
+                <td class="col-time">${escapeHtml(packet.time)}</td>
+                <td class="col-ip">${escapeHtml(packet.source_ip)}</td>
+                <td class="col-ip">${escapeHtml(packet.destination_ip)}</td>
+                <td><span class="protocol-chip">${escapeHtml(packet.protocol)}</span></td>
+                <td>${escapeHtml(packet.size)} B</td>
+                <td>${escapeHtml(packet.service)}</td>
+            </tr>
+        `).join('');
+
+        trafficHeading.textContent = `Showing ${filteredCount} packet records in reverse chronological order.`;
+    }
+
+    function updateChart(metrics) {
+        protocolChart.data.datasets[0].data = [metrics.tcp, metrics.udp, metrics.icmp];
+        protocolChart.update();
+    }
+
+    async function refreshDashboard() {
+        try {
+            const response = await fetch(`/api/dashboard?${getFilterParams().toString()}`, {
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (!response.ok) {
+                return;
+            }
+
+            const data = await response.json();
+            const metrics = data.metrics || {};
+
+            metricsMap.total.textContent = metrics.total ?? 0;
+            metricsMap.tcp.textContent = metrics.tcp ?? 0;
+            metricsMap.udp.textContent = metrics.udp ?? 0;
+            metricsMap.icmp.textContent = metrics.icmp ?? 0;
+            metricsMap.avg.innerHTML = `${(metrics.avg_size ?? 0).toFixed(2)} <span class="unit">B</span>`;
+
+            renderTrafficRows(data.packets || [], data.filtered_count || 0);
+            updateChart(metrics);
+        } catch (error) {
+            console.warn('Dashboard refresh failed', error);
+        }
+    }
+
+    refreshDashboard();
+    setInterval(refreshDashboard, 4000);
 </script>
 {% endblock %}
