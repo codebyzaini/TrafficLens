@@ -1,38 +1,194 @@
 {% extends "base.html" %}
 
 {% block content %}
-<!-- Action Buttons Layer -->
-<div class="action-bar">
-    <div class="btn-group">
-        {% if is_monitoring %}
-            <a href="/stop" class="btn btn-danger">⏹ Stop</a>
-        {% else %}
-            <a href="/start" class="btn btn-success">▶ Start</a>
-        {% endif %}
-    </div>
-    <div class="btn-group">
-        <a href="/save" class="btn btn-secondary">💾 Save CSV</a>
-        <a href="/load" class="btn btn-secondary">📂 Load CSV</a>
-    </div>
-</div>
+<section class="hero" id="overview-section">
+    <p class="hero-kicker">Realtime Packet Intelligence</p>
+    <h1>Professional Traffic Operations Console</h1>
+    <p class="hero-copy">
+        Monitor packet flow, apply precision filters, and inspect trends from one unified dashboard.
+    </p>
 
-<!-- Stats Layer -->
-<div class="stats-grid">
-    <div class="stat-box hover-lift">
-        <h4>TCP Packets</h4>
-        <div class="value">{{ tcp }}</div>
+    <div class="action-bar">
+        <div class="btn-group">
+            {% if is_monitoring %}
+            <a href="{{ url_for('stop') }}" class="btn btn-danger">Stop Capture</a>
+            {% else %}
+            <a href="{{ url_for('start') }}" class="btn btn-success">Start Capture</a>
+            {% endif %}
+        </div>
+        <div class="btn-group">
+            <a href="{{ url_for('save') }}" class="btn btn-secondary">Save CSV</a>
+            <a href="{{ url_for('load') }}" class="btn btn-secondary">Load CSV</a>
+        </div>
     </div>
-    <div class="stat-box hover-lift">
-        <h4>UDP Packets</h4>
-        <div class="value">{{ udp }}</div>
+
+    <div class="stats-grid">
+        <div class="stat-box hover-lift">
+            <h4>Total Packets</h4>
+            <div class="value">{{ total }}</div>
+        </div>
+        <div class="stat-box hover-lift">
+            <h4>TCP Packets</h4>
+            <div class="value">{{ tcp }}</div>
+        </div>
+        <div class="stat-box hover-lift">
+            <h4>UDP Packets</h4>
+            <div class="value">{{ udp }}</div>
+        </div>
+        <div class="stat-box hover-lift">
+            <h4>ICMP Packets</h4>
+            <div class="value">{{ icmp }}</div>
+        </div>
+        <div class="stat-box hover-lift">
+            <h4>Average Size</h4>
+            <div class="value">{{ avg_size }} <span class="unit">B</span></div>
+        </div>
     </div>
-    <div class="stat-box hover-lift">
-        <h4>ICMP Packets</h4>
-        <div class="value">{{ icmp }}</div>
+</section>
+
+<section class="main-card" id="filter-section">
+    <div class="section-heading">
+        <h2>Traffic Filter Engine</h2>
+        <p>Narrow down records by protocol and endpoint patterns.</p>
     </div>
-    <div class="stat-box hover-lift">
-        <h4>Average Size</h4>
-        <div class="value">{{ avg_size }} <span class="unit">B</span></div>
+
+    <form method="POST" action="{{ url_for('home', _anchor='traffic-section') }}" class="filter-form">
+        <div class="filter-grid">
+            <label>
+                <span>Protocol</span>
+                <select name="protocol">
+                    <option value="ALL" {% if filter_state.protocol=='ALL' %}selected{% endif %}>All Protocols</option>
+                    <option value="TCP" {% if filter_state.protocol=='TCP' %}selected{% endif %}>TCP</option>
+                    <option value="UDP" {% if filter_state.protocol=='UDP' %}selected{% endif %}>UDP</option>
+                    <option value="ICMP" {% if filter_state.protocol=='ICMP' %}selected{% endif %}>ICMP</option>
+                </select>
+            </label>
+            <label>
+                <span>Source IP</span>
+                <input type="text" name="src_ip" value="{{ filter_state.src_ip }}" placeholder="e.g. 192.168.1.5">
+            </label>
+            <label>
+                <span>Destination IP</span>
+                <input type="text" name="dst_ip" value="{{ filter_state.dst_ip }}" placeholder="e.g. 8.8.8.8">
+            </label>
+        </div>
+        <div class="btn-group">
+            <button type="submit" class="btn btn-success">Apply Filter</button>
+            <a href="{{ url_for('home', _anchor='traffic-section') }}" class="btn btn-danger">Reset Filter</a>
+        </div>
+    </form>
+</section>
+
+<section class="main-card" id="traffic-section">
+    <div class="section-heading">
+        <h2>Traffic Records</h2>
+        <p>Showing {{ filtered_packets|length }} packet records in reverse chronological order.</p>
     </div>
-</div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Source IP</th>
+                    <th>Destination IP</th>
+                    <th>Protocol</th>
+                    <th>Size</th>
+                    <th>Service</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for packet in filtered_packets|reverse %}
+                <tr>
+                    <td class="col-time">{{ packet.time }}</td>
+                    <td class="col-ip">{{ packet.source_ip }}</td>
+                    <td class="col-ip">{{ packet.destination_ip }}</td>
+                    <td><span class="protocol-chip">{{ packet.protocol }}</span></td>
+                    <td>{{ packet.size }} B</td>
+                    <td>{{ packet.service }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty-state">No traffic records found for the selected criteria.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="main-card" id="analytics-section">
+    <div class="section-heading">
+        <h2>Protocol Distribution</h2>
+        <p>Snapshot of packet types in the current capture buffer.</p>
+    </div>
+    <div class="chart-frame">
+        <canvas id="protocolChart" data-tcp="{{ tcp }}" data-udp="{{ udp }}" data-icmp="{{ icmp }}"></canvas>
+    </div>
+</section>
+
+<section class="main-card" id="logs-section">
+    <div class="section-heading">
+        <h2>Audit Logs</h2>
+        <p>System events for start/stop, filtering, and data operations.</p>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Event</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs|reverse %}
+                <tr>
+                    <td class="col-time">[{{ log.timestamp }}]</td>
+                    <td>{{ log.event }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2" class="empty-state">No logs found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script>
+    const canvas = document.getElementById('protocolChart');
+    const ctx = canvas.getContext('2d');
+
+    const tcpCount = parseInt(canvas.dataset.tcp || 0, 10);
+    const udpCount = parseInt(canvas.dataset.udp || 0, 10);
+    const icmpCount = parseInt(canvas.dataset.icmp || 0, 10);
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['TCP', 'UDP', 'ICMP'],
+            datasets: [{
+                label: 'Packet Count',
+                data: [tcpCount, udpCount, icmpCount],
+                backgroundColor: ['#0f766e', '#0ea5a8', '#2dd4bf'],
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            },
+            animation: { duration: 650 }
+        }
+    });
+</script>
 {% endblock %}

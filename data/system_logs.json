@@ -238,5 +238,81 @@
     {
         "timestamp": "2026-05-03 19:55:30",
         "event": "Loaded 8 packets from CSV."
+    },
+    {
+        "timestamp": "2026-05-04 19:14:55",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-04 19:15:03",
+        "event": "Loaded 8 packets from CSV."
+    },
+    {
+        "timestamp": "2026-05-04 19:15:08",
+        "event": "Loaded 8 packets from CSV."
+    },
+    {
+        "timestamp": "2026-05-04 19:15:12",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-04 19:39:22",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-04 19:39:42",
+        "event": "Applied filter - Protocol: UDP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-04 19:40:10",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-04 20:24:22",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-04 20:24:39",
+        "event": "Applied filter - Protocol: TCP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-04 20:25:27",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-04 20:30:48",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-04 20:31:04",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-04 20:31:11",
+        "event": "Saved 1820 packets to CSV."
+    },
+    {
+        "timestamp": "2026-05-04 20:34:02",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-04 20:35:21",
+        "event": "Applied filter - Protocol: ICMP, Src: , Dst: "
+    },
+    {
+        "timestamp": "2026-05-04 20:35:34",
+        "event": "Monitoring stop requested."
+    },
+    {
+        "timestamp": "2026-05-04 20:54:45",
+        "event": "Loaded 8 packets from CSV."
+    },
+    {
+        "timestamp": "2026-05-04 20:55:02",
+        "event": "Monitoring started by user. Previous RAM session cleared."
+    },
+    {
+        "timestamp": "2026-05-04 20:55:11",
+        "event": "Monitoring stop requested."
     }
 ]

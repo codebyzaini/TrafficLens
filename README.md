@@ -94,17 +94,18 @@ Open: `http://localhost:5000`
 
 ## **8. Usage**
 
-* **Start** → Begin capture
-* **Stop** → Pause capture
-* **Save CSV** → Export data
-* **Load CSV** → Import sample data
+- **Start** → Begin capture
+- **Stop** → Pause capture
+- **Save CSV** → Export current capture buffer to CSV
+- **Load CSV** → Import sample data into the capture buffer
 
-Pages:
-* Dashboard → Overview & controls
-* Traffic → Packet table
-* Filter → Apply filters
-* Stats → Traffic statistics
-* Logs → System history
+UI layout: This project now uses a single-page dashboard. The navigation at the top jumps to anchored sections inside the dashboard:
+
+- Overview: Controls and high-level metrics
+- Filter: Protocol and endpoint filters (applies inline)
+- Traffic: Packet table (results shown in-place)
+- Analytics: Charts and visual summaries
+- Logs: Audit trail of system events
 ## **9. Data Format**
 
 ### **Packet Structure**

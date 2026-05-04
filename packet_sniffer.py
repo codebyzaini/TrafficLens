@@ -1,6 +1,7 @@
 
 from scapy.all import sniff, IP, TCP, UDP, ICMP
 import datetime
+from ipaddress import ip_address
 
 # GLOBAL STORAGE
 captured_packets = []
@@ -29,6 +30,42 @@ def get_service_name(src_port, dst_port):
     return services.get(dst_port) or services.get(src_port) or "Unknown"
 
 
+def _is_local_address(address):
+    """
+    Returns True for local-use addresses (loopback/private/link-local/etc.).
+    """
+    try:
+        ip_obj = ip_address(address)
+    except ValueError:
+        return False
+
+    return (
+        ip_obj.is_loopback
+        or ip_obj.is_private
+        or ip_obj.is_link_local
+        or ip_obj.is_multicast
+        or ip_obj.is_reserved
+        or ip_obj.is_unspecified
+    )
+
+
+def _is_local_traffic(src_ip, dst_ip):
+    """
+    Treat traffic as local if both endpoints are local-use addresses,
+    or if either side is loopback.
+    """
+    try:
+        src_obj = ip_address(src_ip)
+        dst_obj = ip_address(dst_ip)
+    except ValueError:
+        return False
+
+    if src_obj.is_loopback or dst_obj.is_loopback:
+        return True
+
+    return _is_local_address(src_ip) and _is_local_address(dst_ip)
+
+
 # MAIN PACKET PROCESSOR
 def process_packet(packet):
     global captured_packets
@@ -42,6 +79,10 @@ def process_packet(packet):
     # IPs
     src_ip = packet[IP].src
     dst_ip = packet[IP].dst
+
+    # Ignore local/internal traffic and keep internet-bound flows.
+    if _is_local_traffic(src_ip, dst_ip):
+        return
 
     # Size
     packet_size = len(packet)
